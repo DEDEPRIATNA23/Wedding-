@@ -141,7 +141,6 @@
       padding: 20px 16px 80px 16px;
     }
 
-    /* Background gambar pada setiap section / slide */
     section {
       background: linear-gradient(rgba(15, 23, 42, 0.82), rgba(15, 23, 42, 0.82)), url('https://iili.io/CpMWIxS.md.jpg') center/cover no-repeat;
       backdrop-filter: blur(8px);
@@ -254,6 +253,47 @@
       object-fit: cover;
       border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Hiburan Dangdut Card */
+    .entertainment-card {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 16px;
+      padding: 22px 18px;
+      margin-top: 15px;
+    }
+
+    .badge-dangdut {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    .group-name {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .entertainment-meta {
+      font-size: 0.92rem;
+      color: var(--text-main);
+      margin-top: 10px;
+    }
+
+    .entertainment-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 12px;
     }
 
     /* Bank Account Card */
@@ -376,7 +416,7 @@
 </head>
 <body>
 
-  <!-- Audio Romantis Elegan (Langsung Diputar dari Server Online) -->
+  <!-- Audio Romantis Elegan -->
   <audio id="bg-audio" loop playsinline preload="auto">
     <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3" type="audio/mpeg">
   </audio>
@@ -394,7 +434,7 @@
     <img src="https://iili.io/CpMWIxS.md.jpg" alt="Dede & Nina" class="cover-avatar">
     <p style="text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem; color: var(--text-muted);">The Wedding Of</p>
     <h1 class="title">Dede & Nina</h1>
-    <p style="margin-top: 5px;">Sabtu, 16 Maret 2027</p>
+    <p style="margin-top: 5px;">Sabtu, 20 Maret 2027</p>
     
     <button class="btn-open" id="btn-open">
       <i class="fa-solid fa-envelope-open"></i> Buka Undangan
@@ -432,19 +472,19 @@
       </div>
     </section>
 
-    <!-- Section Waktu & Lokasi -->
+    <!-- Section Waktu & Lokasi (Satu Tanggal: Sabtu, 20 Maret 2027) -->
     <section>
       <h2 class="section-title">Waktu & Lokasi</h2>
       <p style="font-weight: 600; color: var(--gold); font-size: 1.1rem;">Akad Nikah & Resepsi</p>
-      <p style="margin-top: 8px;">📅 Sabtu, 16 Maret 2027</p>
+      <p style="margin-top: 8px;">📅 Sabtu, 20 Maret 2027</p>
       <p>⏰ Pukul 08.00 WIB s.d. Selesai</p>
       
       <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 20px 0;">
 
       <p style="font-weight: 600;">📍 Lokasi Acara:</p>
-      <p style="color: var(--text-muted); font-size: 0.95rem;">Sidamulih, Kec. Pamarican, Kabupaten Ciamis, Jawa Barat</p>
+      <p style="color: var(--text-muted); font-size: 0.95rem;">Sukahurip, Kec. Pamarican, Kabupaten Ciamis, Jawa Barat</p>
 
-      <a href="https://maps.app.goo.gl/qW5EhMve3rAjFiGd9?g_st=a" target="_blank" class="btn-maps">
+      <a href="https://maps.app.goo.gl/FUYGfGu75rKofv5PA?g_st=a" target="_blank" class="btn-maps">
         <i class="fa-solid fa-location-dot"></i> Petunjuk Arah Google Maps
       </a>
     </section>
@@ -478,6 +518,20 @@
       <div class="gallery-grid">
         <img src="https://iili.io/CpMWIxS.md.jpg" alt="Momen 1">
         <img src="https://iili.io/CpMWIxS.md.jpg" alt="Momen 2">
+      </div>
+    </section>
+
+    <!-- Section Hiburan Acara: Grup Dangdut New Kabita -->
+    <section>
+      <h2 class="section-title">Hiburan Acara</h2>
+      <div class="entertainment-card">
+        <span class="badge-dangdut"><i class="fa-solid fa-microphone-lines"></i> Live Music Dangdut</span>
+        <div class="group-name">Grup New Kabita</div>
+        <p class="entertainment-meta">🎶 Dimeriahkan langsung oleh penampilan <strong>Grup New Kabita</strong></p>
+        <p class="entertainment-meta">📅 Sabtu, 20 Maret 2027 • Rangkaian Resepsi</p>
+        <p class="entertainment-note">
+          Nikmati alunan musik dangdut dan hiburan meriah bersama keluarga, kerabat, serta tamu undangan di lokasi acara.
+        </p>
       </div>
     </section>
 
@@ -625,7 +679,8 @@
       }, 3000);
     }
 
-    const targetDate = new Date('March 16, 2027 08:00:00').getTime();
+    // Target Countdown: Sabtu, 20 Maret 2027 Pukul 08:00 WIB
+    const targetDate = new Date('2027-03-20T08:00:00+07:00').getTime();
 
     function updateCountdown() {
       const now = new Date().getTime();
@@ -652,9 +707,10 @@
     setInterval(updateCountdown, 1000);
     updateCountdown();
 
+    // Form RSVP WhatsApp
     document.getElementById('whatsapp-form').addEventListener('submit', function(e) {
       e.preventDefault();
-      const phone = "6285147750909";
+      const phone = "6287704569720";
       const nama = document.getElementById('nama').value;
       const status = document.getElementById('status').value;
       const jumlah = document.getElementById('jumlah').value;
@@ -670,5 +726,4 @@
     });
   </script>
 </body>
-  </html>
-          
+</html>
